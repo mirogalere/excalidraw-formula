@@ -1,0 +1,32 @@
+{
+  "name": "@formulas/excalidraw-plugin",
+  "version": "0.1.0",
+  "description": "React adapter wiring @formulas/core into the Excalidraw imperative API.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo 'lint placeholder'"
+  },
+  "dependencies": {
+    "@formulas/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@excalidraw/excalidraw": ">=0.17.0",
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "^0.17.6",
+    "@types/react": "^18.0.0",
+    "react": "^18.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}

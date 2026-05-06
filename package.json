@@ -1,0 +1,20 @@
+{
+  "name": "excalidraw-formula",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Excalidraw Formulas — VS Code extension that adds Excel-like formulas to Excalidraw with geometric containment scoping.",
+  "license": "MIT",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "build": "pnpm -r --filter='./packages/*' run build",
+    "test": "pnpm -r --filter='./packages/*' run test",
+    "lint": "pnpm -r --filter='./packages/*' run lint",
+    "typecheck": "pnpm -r --filter='./packages/*' run typecheck",
+    "package": "pnpm --filter vscode-excalidraw-formulas run package"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0",
+    "@types/node": "^20.0.0"
+  }
+}

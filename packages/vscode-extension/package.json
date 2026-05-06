@@ -1,0 +1,65 @@
+{
+  "name": "vscode-excalidraw-formulas",
+  "displayName": "Excalidraw Formulas",
+  "description": "Excel-like formulas in Excalidraw with geometric containment scoping.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "main": "./out/extension.cjs",
+  "activationEvents": [],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "excalidraw-formulas.editor",
+        "displayName": "Excalidraw Formulas",
+        "selector": [
+          { "filenamePattern": "*.excalidraw" },
+          { "filenamePattern": "*.excalidraw.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "excalidrawFormulas.recompute",
+        "title": "Excalidraw Formulas: Recompute scene"
+      }
+    ],
+    "configuration": {
+      "title": "Excalidraw Formulas",
+      "properties": {
+        "excalidrawFormulas.debounceMs": {
+          "type": "number",
+          "default": 50,
+          "description": "Debounce window for the formula engine, in milliseconds."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "build:webview": "node esbuild.js --webview",
+    "package": "vsce package --no-dependencies -o excalidraw-formulas.vsix",
+    "test": "echo 'no tests yet'",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "echo 'lint placeholder'"
+  },
+  "dependencies": {
+    "@formulas/core": "workspace:*",
+    "@formulas/excalidraw-plugin": "workspace:*"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "^0.17.6",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.21.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "typescript": "^5.5.0"
+  }
+}
